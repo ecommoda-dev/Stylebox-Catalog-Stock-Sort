@@ -1,0 +1,36 @@
+{
+  "tool": "stylebox_catalog_stock_sort",
+  "since": "index.js v1.0.0",
+  "types": {
+    "login": {
+      "result": null,
+      "stage": null,
+      "desc": "دخول موظف"
+    },
+    "logout": {
+      "result": null,
+      "stage": null,
+      "desc": "خروج موظف"
+    },
+    "category_toggle": {
+      "result": ["success", "already", "rejected", "error"],
+      "stage": ["write"],
+      "desc": "تشغيل/إيقاف الترتيب بالمخزون لكاتيجوري واحدة — extra: term_id · slug · before · after"
+    },
+    "global_toggle": {
+      "result": ["success", "already", "rejected", "error"],
+      "stage": ["preflight", "write"],
+      "desc": "المفتاح العام — rejected/preflight لو السيرفر رفض الفتح (فروقات أو منتجات بلا رقم: drift_count · missing_count)"
+    },
+    "recalc_all": {
+      "result": ["success", "error", "rejected"],
+      "stage": "write",
+      "desc": "انتهاء لفة إعادة حساب كاملة (success) أو فشلها عند offset معيّن — extra: processed · changed · batches"
+    },
+    "rejected": {
+      "result": "rejected",
+      "stage": "preflight",
+      "desc": "مدخل مرفوض قبل أي نداء للموقع (term_id مش رقم · enabled مش boolean · موظف غايب)"
+    }
+  }
+}
