@@ -1,6 +1,6 @@
 // ══════════════════════════════════════════════════════════════════════
 // EcomModa – Catalog Stock Sort
-// الإصدار: v1.0.0 — 08-12-2026 (يخدم stylebox-catalog-stock-sort-worker v1.0.0)
+// الإصدار: v1.0.1 — 08-12-2026 (يخدم stylebox-catalog-stock-sort-worker v1.0.0)
 // skills: stylebox-mcp-access v1.2.0 · woocommerce-sync-helper v2.3.0 · ecommoda-skill-versioning v1.1.8
 //
 // ⚠️ للّصق في WPCode كسنيپت **جديد ومنفصل** (نوع PHP · Run Everywhere) باسم:
@@ -30,7 +30,7 @@
 
 if ( ! defined( 'ECOMMODA_SS_VERSION' ) ) {
 
-	define( 'ECOMMODA_SS_VERSION', '1.0.0' );
+	define( 'ECOMMODA_SS_VERSION', '1.0.1' );
 	define( 'ECOMMODA_SS_META', '_ecommoda_total_stock' );
 	define( 'ECOMMODA_SS_OPTION', 'ecommoda_ss_settings' );
 	define( 'ECOMMODA_SS_CRON_HOOK', 'ecommoda_ss_recalc_all' );
@@ -564,6 +564,17 @@ if ( ! defined( 'ECOMMODA_SS_VERSION' ) ) {
 		}
 	);
 
+	// عرض ثابت للعمود — من غيره الجدول (table-layout: fixed) بيضغطه لصفر ويركب فوق عمود Price
+	add_action(
+		'admin_head-edit.php',
+		function () {
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( $screen && 'edit-product' === $screen->id ) {
+				echo '<style>.wp-list-table th.column-ecommoda_total_stock,.wp-list-table td.column-ecommoda_total_stock{width:96px;min-width:96px;}</style>';
+			}
+		}
+	);
+
 	add_action(
 		'pre_get_posts',
 		function ( $q ) {
@@ -738,7 +749,7 @@ if ( ! defined( 'ECOMMODA_SS_VERSION' ) ) {
 							);
 							$map = array();
 							foreach ( $vis as $pid ) {
-								$map[ (int) $pid ] = array( 'stored' => ecommoda_ss_get_stored( $pid ), 'name' => get_the_title( $pid ) );
+								$map[ (int) $pid ] = array( 'stored' => ecommoda_ss_get_stored( $pid ), 'name' => html_entity_decode( get_the_title( $pid ), ENT_QUOTES, 'UTF-8' ) );
 							}
 							$terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
 							$cats  = array();
@@ -900,7 +911,7 @@ if ( ! defined( 'ECOMMODA_SS_VERSION' ) ) {
 								}
 								$rows[] = array(
 									'id'       => (int) $post->ID,
-									'name'     => $product->get_name(),
+									'name'     => html_entity_decode( $product->get_name(), ENT_QUOTES, 'UTF-8' ),
 									'url'      => get_permalink( $post->ID ),
 									'image'    => wp_get_attachment_image_url( $product->get_image_id(), 'thumbnail' ) ?: null,
 									'stored'   => $stored,
