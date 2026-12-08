@@ -5,7 +5,7 @@
 
 1. WPCode ← **Add Snippet** ← **PHP Snippet** ← الاسم: `EcomModa – Catalog Stock Sort` · Location: **Run Everywhere**.
 2. الصق محتوى `ecommoda-catalog-stock-sort.php` **من غير `<?php`** (WPCode بيضيفها).
-3. غيّر `EC_STOCK_SORT_SECRET` (القيمة `__PUT_SECRET_HERE__`) لسر عشوائي طويل فريد — **نفس القيمة** تتحط في الـ Worker كـ secret باسم `WP_STOCK_SORT_SECRET`. ممنوع يتكتب في أي ملف في الريبو.
+3. غيّر `WP_STOCK_SORT_SECRET` (القيمة `__PUT_SECRET_HERE__`) لسر عشوائي طويل فريد — **نفس القيمة** تتحط في الـ Worker كـ secret باسم `WP_STOCK_SORT_SECRET`. ممنوع يتكتب في أي ملف في الريبو.
 4. فعّل السنيپت. لو WPCode رفعه كخطأ: افحص `wpcode/detect-snippet-errors` بـ `wpcom_site: "255617701"`.
 5. تأكد إن الموقع زي ما هو (الصفحة الرئيسية + كاتيجوري + المنتج) — مفيش تغيير متوقع.
 6. افتح Site Health وتأكد إن `DISABLE_WP_CRON` مش مفعّل (لو مفعّل، الدورة كل ٦ ساعات محتاجة Cron حقيقي على السيرفر).

@@ -4,7 +4,7 @@
 
 **بتعمل إيه:** في صفحات الكاتيجوري على stylebox.online، المنتجات اللي ليها مخزون تظهر الأول والمخلّصة في الآخر — من غير أي تعديل في الثيم ولا إخفاء لأي منتج.
 **مين بيستخدمها:** إدارة الكتالوج.
-**الإصدار:** Worker `v1.0.0` · الواجهة `v1.0.0` · سنيپت WPCode `1.0.1`   ← مستقلين
+**الإصدار:** Worker `v1.0.0` · الواجهة `v1.0.0` · سنيپت WPCode `1.0.2`   ← مستقلين
 
 ## الأجزاء التلاتة
 
@@ -47,7 +47,7 @@ type  : category_toggle · global_toggle · recalc_all · rejected · login · l
 
 ```
 Bindings : DB → ecommoda-dev-logs
-Secrets  : WORKER_SECRET · WP_STOCK_SORT_SECRET   (نفس قيمة EC_STOCK_SORT_SECRET في السنيپت)
+Secrets  : WORKER_SECRET · WP_STOCK_SORT_SECRET   (نفس الاسم ونفس القيمة في سنيپت WPCode)
 Vars     : WP_BASE_URL = https://stylebox.online   ← من [vars] في wrangler.toml
 Build watch paths : index.js + wrangler.toml   ← chips منفصلة
 ```

@@ -1,13 +1,13 @@
 // ══════════════════════════════════════════════════════════════════════
 // EcomModa – Catalog Stock Sort
-// الإصدار: v1.0.1 — 08-12-2026 (يخدم stylebox-catalog-stock-sort-worker v1.0.0)
+// الإصدار: v1.0.2 — 08-12-2026 (يخدم stylebox-catalog-stock-sort-worker v1.0.0)
 // skills: stylebox-mcp-access v1.2.0 · woocommerce-sync-helper v2.3.0 · ecommoda-skill-versioning v1.1.8
 //
 // ⚠️ للّصق في WPCode كسنيپت **جديد ومنفصل** (نوع PHP · Run Everywhere) باسم:
 //    «EcomModa – Catalog Stock Sort» — مش جوه «EcomModa – MCP Abilities» ولا سنيپتات المزامنة.
 //    تعطيله لوحده = إيقاف الميزة كلها.
 // ⚠️ WPCode بيضيف <?php لوحده — الملف ده **من غير** <?php عن قصد. متلزقش <?php.
-// ⚠️ السر: غيّر القيمة الـ placeholder تحت (EC_STOCK_SORT_SECRET) بالسر الحقيقي في WPCode بس.
+// ⚠️ السر: غيّر القيمة الـ placeholder تحت (WP_STOCK_SORT_SECRET) بالسر الحقيقي في WPCode بس.
 //    النسخة في الريبو فيها placeholder — **مفيش سر في الريبو**. وهو سر فريد للأداة
 //    (مش نفس سر سنيپت المخزون). الخطوات → wordpress/SNIPPET-INSTALL.md
 //
@@ -30,15 +30,15 @@
 
 if ( ! defined( 'ECOMMODA_SS_VERSION' ) ) {
 
-	define( 'ECOMMODA_SS_VERSION', '1.0.1' );
+	define( 'ECOMMODA_SS_VERSION', '1.0.2' );
 	define( 'ECOMMODA_SS_META', '_ecommoda_total_stock' );
 	define( 'ECOMMODA_SS_OPTION', 'ecommoda_ss_settings' );
 	define( 'ECOMMODA_SS_CRON_HOOK', 'ecommoda_ss_recalc_all' );
 	define( 'ECOMMODA_SS_PLACEHOLDER', '__PUT_SECRET_HERE__' );
 
 	// السر — placeholder في الريبو. يتغيّر في WPCode بس (SNIPPET-INSTALL.md).
-	if ( ! defined( 'EC_STOCK_SORT_SECRET' ) ) {
-		define( 'EC_STOCK_SORT_SECRET', '__PUT_SECRET_HERE__' );
+	if ( ! defined( 'WP_STOCK_SORT_SECRET' ) ) {
+		define( 'WP_STOCK_SORT_SECRET', '__PUT_SECRET_HERE__' );
 	}
 
 	// ────────────────────────────────────────────────────────────────
@@ -610,10 +610,10 @@ if ( ! defined( 'ECOMMODA_SS_VERSION' ) ) {
 	}
 
 	function ecommoda_ss_permission( WP_REST_Request $req ) {
-		$secret = (string) EC_STOCK_SORT_SECRET;
+		$secret = (string) WP_STOCK_SORT_SECRET;
 		if ( '' === $secret || ECOMMODA_SS_PLACEHOLDER === $secret ) {
 			// fail closed — 503 برسالة واضحة (السر لسه ما اتضبطش)
-			return new WP_Error( 'ec_secret_not_configured', 'EC_STOCK_SORT_SECRET لسه placeholder — اضبطه في سنيپت WPCode (SNIPPET-INSTALL.md)', array( 'status' => 503 ) );
+			return new WP_Error( 'ec_secret_not_configured', 'WP_STOCK_SORT_SECRET لسه placeholder — اضبطه في سنيپت WPCode (SNIPPET-INSTALL.md)', array( 'status' => 503 ) );
 		}
 		if ( ! hash_equals( $secret, (string) $req->get_header( 'X-EcomModa-Secret' ) ) ) {
 			return new WP_Error( 'ec_unauthorized', 'Unauthorized', array( 'status' => 401 ) );

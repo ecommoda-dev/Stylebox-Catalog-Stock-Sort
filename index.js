@@ -389,10 +389,10 @@ async function wpCall(env, method, path, { query = null, body = null } = {}) {
     throw new Error(`endpoint stock-sort/${path} مش موجود على WordPress — السنيپت لسه ما اتلصقش (${SNIPPET_FILE})`);
   }
   if (res.status === 503 && data?.code === 'ec_secret_not_configured') {
-    throw new Error('سنيپت WordPress: EC_STOCK_SORT_SECRET لسه placeholder — اضبطه (wordpress/SNIPPET-INSTALL.md)');
+    throw new Error('سنيپت WordPress: WP_STOCK_SORT_SECRET لسه placeholder — اضبطه (wordpress/SNIPPET-INSTALL.md)');
   }
   if (res.status === 401 || res.status === 403) {
-    throw new Error(`WP ${res.status} — WP_STOCK_SORT_SECRET مرفوض من WordPress (لازم يساوي EC_STOCK_SORT_SECRET في السنيپت)`);
+    throw new Error(`WP ${res.status} — WP_STOCK_SORT_SECRET مرفوض من WordPress (لازم يساوي WP_STOCK_SORT_SECRET في السنيپت)`);
   }
   if (!data) throw new Error(`WP ${res.status}: رد مش JSON — ${text.slice(0, 200)}`);
   if (!res.ok) throw new WpHttpError(res.status, data, `WP ${res.status}: ${data?.error || data?.message || text.slice(0, 200)}`);

@@ -29,4 +29,4 @@ WP_BASE_URL = "https://stylebox.online"
 #    WORKER_SECRET · WP_STOCK_SORT_SECRET
 #    Worker → Settings → Variables and Secrets → علّم Secret
 #    وبعدها: Deployments → Version History → ⋯ → Promote version
-#    WP_STOCK_SORT_SECRET = نفس قيمة EC_STOCK_SORT_SECRET في سنيپت WPCode.
+#    WP_STOCK_SORT_SECRET = نفس الاسم ونفس القيمة في سنيپت WPCode.
