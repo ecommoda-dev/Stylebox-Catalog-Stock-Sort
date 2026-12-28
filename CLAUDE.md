@@ -80,14 +80,14 @@ Build watch paths : index.js + wrangler.toml   ← chips منفصلة
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v4.5.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-html-builder | v10.3.0 |
 | ecommoda-constants | v6.4.0 |
 | woocommerce-sync-helper | v2.3.0 |
 | stylebox-mcp-access | v1.2.0 |
 | ecommoda-skill-versioning | v1.1.8 |
 
-آخر مطابقة: 08-12-2026 · `index.js` v1.0.0 · `index.html` v1.0.0 (اتطابقت مع أرقام المهارات الفعلية وقت التنفيذ)
+آخر مطابقة: 28-12-2026 · `index.js` v1.0.0 بلا تعديل (worker-builder v4.5.0 → v4.6.1 اتراجعت: بنود v4.6.0 — سطور شوبيفاي في `diag` / `OAUTH_MAX_ATTEMPTS` / `queryCost` — مالهاش مكان لأن الأداة مابتكلّمش شوبيفاي، ومفيش endpoint بياخد مصفوفة؛ التشيك v3.2 والحارس والترتيب وحراسة `parseInt` موجودين أصلًا) · 08-12-2026 · `index.js` v1.0.0 · `index.html` v1.0.0 (اتطابقت مع أرقام المهارات الفعلية وقت التنفيذ)
 🔴 معلّقة: تسجيل `stylebox_catalog_stock_sort` (tool + types) في `ecommoda-constants` §7.1 — تحديث سكيل لسه ما اتسلّمش.
 
 ## مسائل مفتوحة
