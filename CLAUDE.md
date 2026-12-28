@@ -4,7 +4,7 @@
 
 **بتعمل إيه:** في صفحات الكاتيجوري على stylebox.online، المنتجات اللي ليها مخزون تظهر الأول والمخلّصة في الآخر — من غير أي تعديل في الثيم ولا إخفاء لأي منتج.
 **مين بيستخدمها:** إدارة الكتالوج.
-**الإصدار:** Worker `v1.0.0` · الواجهة `v1.0.0` · سنيپت WPCode `1.0.0`   ← مستقلين
+**الإصدار:** Worker `v1.0.0` · الواجهة `v1.1.0` · سنيپت WPCode `1.0.0`   ← مستقلين
 
 ## الأجزاء التلاتة
 
@@ -81,13 +81,13 @@ Build watch paths : index.js + wrangler.toml   ← chips منفصلة
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
 | ecommoda-worker-builder | v4.6.1 |
-| ecommoda-html-builder | v10.3.0 |
+| ecommoda-html-builder | v10.7.0 |
 | ecommoda-constants | v6.4.0 |
 | woocommerce-sync-helper | v2.3.0 |
 | stylebox-mcp-access | v1.2.0 |
 | ecommoda-skill-versioning | v1.1.8 |
 
-آخر مطابقة: 28-12-2026 · `index.js` v1.0.0 بلا تعديل (worker-builder v4.5.0 → v4.6.1 اتراجعت: بنود v4.6.0 — سطور شوبيفاي في `diag` / `OAUTH_MAX_ATTEMPTS` / `queryCost` — مالهاش مكان لأن الأداة مابتكلّمش شوبيفاي، ومفيش endpoint بياخد مصفوفة؛ التشيك v3.2 والحارس والترتيب وحراسة `parseInt` موجودين أصلًا) · 08-12-2026 · `index.js` v1.0.0 · `index.html` v1.0.0 (اتطابقت مع أرقام المهارات الفعلية وقت التنفيذ)
+آخر مطابقة: 28-12-2026 · `index.html` v1.1.0 (html-builder v10.3.0 → v10.7.0: جدول الكاتيجوريز `EcoTable` client وجدول السجل `EcoTable` server بنفس باراميترات `get_logs*` + فلتر `employees` اللي الـ Worker بيقبله أصلًا · شاشة الدخول على قالب v10.4.0 · `.toast-warning` · Tier M 1200px · بند #20 مالوش مكان — مفيش لينكات شوبيفاي) · محرّك الجدول: EcoTable v1.0.0 — أزرار الصفوف بـ `data-et-act` + `onAction` مش inline handlers · صفر تعديل Worker · `index.js` v1.0.0 بلا تعديل (worker-builder v4.5.0 → v4.6.1 اتراجعت: بنود v4.6.0 — سطور شوبيفاي في `diag` / `OAUTH_MAX_ATTEMPTS` / `queryCost` — مالهاش مكان لأن الأداة مابتكلّمش شوبيفاي، ومفيش endpoint بياخد مصفوفة؛ التشيك v3.2 والحارس والترتيب وحراسة `parseInt` موجودين أصلًا) · 08-12-2026 · `index.js` v1.0.0 · `index.html` v1.0.0 (اتطابقت مع أرقام المهارات الفعلية وقت التنفيذ)
 🔴 معلّقة: تسجيل `stylebox_catalog_stock_sort` (tool + types) في `ecommoda-constants` §7.1 — تحديث سكيل لسه ما اتسلّمش.
 
 ## مسائل مفتوحة
